@@ -3454,10 +3454,7 @@
         aria-label="Open A Journey into the Mystic Valley project"><img src="assets/herbal-object.png"
           alt="A little ivory herb pot tied with a dusty-blue ribbon" draggable="false"><span>Mystic
           Valley</span></button>
-      <figure class="creation-teaser"><img src="assets/inspiration-star.png"
-          alt="A small paper inspiration star with a blue ribbon" draggable="false">
-        <figcaption>More projects are brewing…</figcaption>
-      </figure>
+      <button class="poetry-collectible" id="open-trail" type="button" aria-label="Open Little Trail project"><img src="assets/memory-maclehose.jpeg" alt="Grassy mountain slopes along the MacLehose Trail in Hong Kong" draggable="false"><span>Little Trail</span></button>
     </div><small>Pick a little idea to unfold.</small>
   </div>
 <section class="poetry-detail" id="cookie-detail" aria-labelledby="cookie-title" hidden>
@@ -3573,7 +3570,7 @@
   <section class="poetry-detail herbal-detail" id="herbal-detail" aria-labelledby="herbal-title" hidden><button
       class="creation-back" id="back-herbal">← Back to the collection</button>
     <div class="herbal-paper">
-      <p class="herbal-kicker">AIH5571 · Chinese Herbal Culture Carnival · In development</p>
+      <p class="herbal-kicker">AIH5571 · Chinese Herbal Culture Carnival</p>
       <h3 id="herbal-title">A Journey into the Mystic Valley</h3>
       <p class="herbal-lead">A little valley, a basket of discoveries.</p>
       <p>A gentle exploration game in our five-person Chinese Herbal Culture Carnival project. Designed for curious
@@ -3603,7 +3600,7 @@
             care.</span></li>
       </ol>
       <p class="herbal-note">Planned as a three-to-four-minute activity, with a four-material basket as a game rule and
-        a guided fallback to keep the journey moving. This page is a visual preview; the full game is still being built.
+        a guided fallback to keep the journey moving. Try the playable prototype through the link below.
       </p>
       <div class="herbal-role">
         <h4>My part</h4>
@@ -3612,10 +3609,25 @@
       </div>
       <p class="herbal-note">A cultural learning experience, with reviewed educational examples—not diagnosis or
         personalised prescriptions.</p>
-      <p class="herbal-construction">Still gathering herbs and untangling code…<br>The full adventure is brewing. Stay
-        tuned!</p>
+      <a class="cookie-demo" href="https://sterbeloved.github.io/Herbal-Valley/" target="_blank" rel="noopener noreferrer">Explore Herbal Valley ↗</a>
     </div>
   </section>
+<section class="poetry-detail" id="trail-detail" aria-labelledby="trail-title" hidden>
+  <button class="creation-back" id="back-trail" type="button">← Back to the collection</button>
+  <article class="herbal-paper trail-paper">
+    <p class="herbal-kicker">AI hiking companion · A personal project</p>
+    <h3 id="trail-title">Little Trail</h3>
+    <p class="herbal-lead">A little preparation, a little more room for adventure.</p>
+    <img class="trail-landscape" src="assets/memory-maclehose.jpeg" alt="Green hills on my MacLehose Trail hike" loading="lazy">
+    <p>After a nearly 20-kilometre hike in Hong Kong, I realised that reading plenty of guides doesn’t always mean feeling prepared. Little Trail grew from my own questions: how much water should I carry, what should I pack, and which details might I have missed?</p>
+    <p>An AI-assisted hiking planner that brings personal preferences, route information and practical preparation into one place. The project has grown into two experiences:</p>
+    <div class="trail-experiences">
+      <section><h4>Little Trail · Hong Kong</h4><p>The original Hong Kong hiking planner, with personalised preparation, equipment and food suggestions, and an interactive checklist.</p><a class="cookie-demo" href="https://sterbeloved.github.io/Little-Trail/" target="_blank" rel="noopener noreferrer">Explore Little Trail ↗</a></section>
+      <section><h4>问野 · Wenye</h4><p>A new chapter built for the Zhihu Hackathon: exploring how community experience can help us prepare for our own adventures.</p><a class="cookie-demo" href="https://sterbeloved.github.io/Little-Trail-Zhihu/" target="_blank" rel="noopener noreferrer">Explore 问野 ↗</a></section>
+    </div>
+    <h4>My part</h4><p>Product concept, interface design, AI workflow and web development, shaped by my own hiking experiences.</p>
+  </article>
+</section>
 </dialog>
 <dialog id="contacts-dialog" aria-labelledby="contacts-title"><button id="close-contacts"
     aria-label="Close contact letter">Close ×</button>
@@ -4165,6 +4177,22 @@ toggle.addEventListener('click',function(e){e.stopPropagation();show(current+1)}
 document.querySelector('.cookie-image-nav').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();show(current+1)}});
 show(0);
 document.getElementById('open-cookie').addEventListener('click',function(){show(0)});
+})();
+</script>
+<style>
+#projects-dialog #open-trail{right:3%;bottom:0;transform:rotate(-7deg)}
+#projects-dialog #open-trail img{height:145px;max-width:170px;object-fit:cover;border:9px solid #fffdf5;border-bottom-width:25px;box-shadow:0 5px 14px #43576a26}
+.trail-landscape{display:block;width:100%;max-height:300px;object-fit:cover;margin:20px 0;border:8px solid #fffdf5;box-sizing:border-box}
+.trail-experiences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.trail-experiences section{border-top:1px solid #cdd9d6;padding-top:8px;min-width:0}
+@media(max-width:700px){.trail-experiences{grid-template-columns:1fr;gap:8px}#projects-dialog #open-trail{right:0}#projects-dialog #open-trail img{height:110px;max-width:135px}}
+</style>
+<script>
+(function(){
+ const dialog=document.getElementById('projects-dialog'),collection=document.getElementById('creation-collection'),detail=document.getElementById('trail-detail'),opener=document.getElementById('open-trail');
+ opener.addEventListener('click',function(){dialog.querySelectorAll('.poetry-detail').forEach(function(panel){panel.hidden=true});collection.hidden=true;detail.hidden=false;dialog.scrollTop=0;document.getElementById('back-trail').focus({preventScroll:true})});
+ document.getElementById('back-trail').addEventListener('click',function(){detail.hidden=true;collection.hidden=false;dialog.scrollTop=0;opener.focus({preventScroll:true})});
+ dialog.addEventListener('close',function(){detail.hidden=true});
 })();
 </script>
 </html>
